@@ -1,238 +1,101 @@
-:root {
-  --black: #000000;
-  --ink: #000000;
-  --muted: #5e5e5e;
-  --panel: #ffffff;
-  --badge: #efefef;
-  --line: #d2d2d2;
-  --hover: #333333;
+@import "tailwindcss";
 
-  --font-en: "Google Sans", system-ui, sans-serif;
-  --font-ar: "Google Sans", "IBM Plex Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+/* Brand tokens, from the TAGCO logo */
+@theme {
+  --color-navy: #08335d;
+  --color-navy-deep: #04213d;
+  --color-steel: #acb7c8;
+  --color-slate: #99a7bd;
+  --color-ink: #13202f;
+  --color-muted: #5b6676;
+  --color-line: #e3e7ed;
+  --color-surface: #f4f6f9;
 
-  --pad: clamp(24px, 4vw, 56px);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+
+  --container-site: 72rem;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-}
-
-body {
-  background: var(--panel);
-  color: var(--ink);
-  font-family: var(--font-en);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-p {
-  margin: 0;
-}
-
-.page {
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.page[data-lang="ar"] {
-  font-family: var(--font-ar);
-}
-
-/* Left panel */
-.panel {
-  display: flex;
-  flex-direction: column;
-  padding: var(--pad);
-  min-height: 100svh;
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.logo {
-  display: block;
-  height: 76px;
-  width: auto;
-  margin-block: -10px;
-  margin-inline-start: -16px;
-}
-
-.lang {
-  font: inherit;
-  font-size: 0.9375rem;
-  color: var(--muted);
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-}
-
-.lang[lang="ar"] {
-  font-family: var(--font-ar);
-}
-
-.lang[lang="en"] {
-  font-family: var(--font-en);
-}
-
-.lang:hover {
-  color: var(--ink);
-  border-color: var(--muted);
-}
-
-.body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  max-width: 34rem;
-  padding-block: 64px;
-}
-
-.badge {
-  align-self: flex-start;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--black);
-  background: var(--badge);
-  border-radius: 6px;
-  padding: 5px 10px;
-}
-
-.headline {
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.page[data-lang="ar"] .headline {
-  letter-spacing: 0;
-  line-height: 1.35;
-}
-
-.description {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 60ch;
-}
-
-.page[data-lang="ar"] .description {
-  line-height: 1.85;
-}
-
-.contact {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 8px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: 8px;
-  background: var(--black);
-  color: #fff;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--hover);
-}
-
-.email {
-  font-family: var(--font-en);
-  color: var(--ink);
-  font-size: 0.9375rem;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--line);
-}
-
-.email:hover {
-  text-decoration-color: var(--ink);
-}
-
-.button:focus-visible,
-.email:focus-visible,
-.lang:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 3px;
-}
-
-.foot {
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-/* Right visual */
-.visual {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, 0.35);
-  background: var(--black);
-}
-
-.visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.visual__crown {
-  width: min(40%, 280px);
-  height: auto;
-}
-
-/* Mobile: photo on top, content below */
-@media (max-width: 800px) {
-  .page {
-    grid-template-columns: 1fr;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 
-  .visual {
-    position: relative;
-    height: 36svh;
-    order: -1;
+  body {
+    @apply bg-white font-sans text-ink antialiased;
   }
 
-  .panel {
-    min-height: auto;
+  ::selection {
+    background: var(--color-navy);
+    color: #fff;
   }
 
-  .body {
-    padding-block: 48px;
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
   }
 
-  .logo {
-    height: 64px;
-    margin-inline-start: -14px;
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .heading-xl {
+    @apply text-[2.5rem] leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl;
+  }
+
+  .heading-lg {
+    @apply text-3xl leading-[1.15] font-medium tracking-[-0.02em] sm:text-[2.75rem];
+  }
+
+  .heading-md {
+    @apply text-2xl leading-snug font-medium tracking-[-0.01em] sm:text-3xl;
+  }
+
+  .body-lg {
+    @apply text-lg leading-relaxed text-muted;
+  }
+
+  .prose-legal h2 {
+    @apply mt-12 mb-3 text-xl font-medium text-ink;
+  }
+
+  .prose-legal p,
+  .prose-legal li {
+    @apply leading-relaxed text-muted;
+  }
+
+  .prose-legal p {
+    @apply mb-4;
+  }
+
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-legal a {
+    @apply text-navy underline underline-offset-4;
+  }
+}
+
+/* Elements animated by GSAP start hidden only when JS has loaded,
+   so the page stays readable without JavaScript. */
+.js [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
   }
 }

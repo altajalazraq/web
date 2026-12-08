@@ -1,111 +1,171 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { Button, Tag, PhotoPlaceholder } from "@/components/ui";
+import ScrubText from "@/components/ScrubText";
+import BuildingLines from "@/components/BuildingLines";
+import ProjectCard from "@/components/ProjectCard";
+import WhyAccordion from "@/components/WhyAccordion";
+import CtaBand from "@/components/CtaBand";
+import { ArrowUpRight } from "@/components/icons";
+import { services, sectors } from "@/lib/services";
+import { projects } from "@/lib/projects";
 
-import { useEffect, useState } from "react";
-
-const EMAIL = "info@altajazraq.com";
-
-// Set to an image in /public (e.g. "/hero.jpg") once the photo is ready.
-const HERO_IMAGE: string | null = "/hero.jpg";
-
-type Lang = "en" | "ar";
-
-const copy = {
-  en: {
-    name: "Al Taj Al Azraq",
-    badge: "New website coming soon",
-    headline: "General contracting in Riyadh, from groundwork to handover.",
-    description:
-      "Al Taj Al Azraq is a Riyadh-based general contractor delivering building and infrastructure projects across the Kingdom. Our new website is on its way. Until then, we'd be glad to hear about your project.",
-    cta: "Email us",
-    footer: `© ${new Date().getFullYear()} Al Taj Al Azraq. All rights reserved.`,
-    switchTo: "عربي",
-    switchLabel: "اعرض الصفحة بالعربية",
-    imageAlt: "Curved stone facade of a modern building in black and white",
-  },
-  ar: {
-    name: "التاج الأزرق",
-    badge: "موقعنا الجديد قريباً",
-    headline: "مقاولات عامة في الرياض، من الأساسات حتى التسليم.",
-    description:
-      "التاج الأزرق شركة مقاولات عامة مقرها الرياض، تنفّذ مشاريع المباني والبنية التحتية في أنحاء المملكة. موقعنا الجديد قيد الإنشاء، ويسعدنا حتى ذلك الحين أن نسمع عن مشروعكم.",
-    cta: "راسلنا",
-    footer: `© ${new Date().getFullYear()} التاج الأزرق. جميع الحقوق محفوظة.`,
-    switchTo: "English",
-    switchLabel: "View this page in English",
-    imageAlt: "واجهة حجرية منحنية لمبنى حديث بالأبيض والأسود",
-  },
-} as const;
-
-export default function ComingSoon() {
-  const [lang, setLang] = useState<Lang>("en");
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("lang");
-      if (saved === "ar" || saved === "en") setLang(saved);
-    } catch {}
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    try {
-      localStorage.setItem("lang", lang);
-    } catch {}
-  }, [lang]);
-
-  const t = copy[lang];
-  const other: Lang = lang === "en" ? "ar" : "en";
-
+export default function Home() {
   return (
-    <main className="page" data-lang={lang}>
-      <section className="panel">
-        <header className="top">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo" src="/logo.svg" alt="TAGCO, Al Taj Al Azraq General Contracting" width={188} height={78} />
-          <button
-            type="button"
-            className="lang"
-            lang={other}
-            aria-label={t.switchLabel}
-            onClick={() => setLang(other)}
-          >
-            {t.switchTo}
-          </button>
-        </header>
+    <>
+      {/* Full-screen hero */}
+      <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-navy-deep text-white">
+        <Image
+          data-hero-image
+          src="/hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy-deep/20" />
 
-        <div className="body">
-          <p className="badge">{t.badge}</p>
-          <h1 className="headline">{t.headline}</h1>
-          <p className="description">{t.description}</p>
-          <div className="contact">
-            <a className="button" href={`mailto:${EMAIL}`}>
-              {t.cta}
-            </a>
-            <a className="email" href={`mailto:${EMAIL}`} dir="ltr">
-              {EMAIL}
-            </a>
+        <div className="container-site pt-40 pb-14 sm:pb-20">
+          <p data-hero-fade className="inline-flex rounded-full border border-white/25 px-3 py-1 text-[0.8125rem] text-white/80">
+            General contracting, Riyadh
+          </p>
+          <h1 className="mt-6 max-w-5xl text-[2.75rem] leading-[1.02] font-medium tracking-[-0.035em] sm:text-7xl lg:text-[5.75rem]">
+            <span className="block overflow-hidden pb-1"><span data-hero-line className="block">Building Riyadh,</span></span>
+            <span className="block overflow-hidden pb-1"><span data-hero-line className="block">from groundwork</span></span>
+            <span className="block overflow-hidden pb-1"><span data-hero-line className="block text-steel">to handover.</span></span>
+          </h1>
+          <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <p data-hero-fade className="max-w-md text-lg leading-relaxed text-white/75">
+              Building, fit-out and infrastructure projects for government and private clients across Saudi Arabia.
+            </p>
+            <div data-hero-fade className="flex flex-wrap gap-3">
+              <Button href="/projects" variant="light">View our projects</Button>
+              <Button href="/contact" variant="outline" className="border-white/30 text-white hover:border-white">
+                Request a quote
+              </Button>
+            </div>
           </div>
         </div>
-
-        <footer className="foot">{t.footer}</footer>
       </section>
 
-      <div className="visual" aria-hidden={HERO_IMAGE ? undefined : true}>
-        {HERO_IMAGE ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={HERO_IMAGE} alt={t.imageAlt} />
-        ) : (
-          <svg className="visual__crown" viewBox="0 0 64 40" aria-hidden="true">
-            <path
-              d="M4 34 L4 10 L18 22 L32 4 L46 22 L60 10 L60 34 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
+      {/* About intro */}
+      <section className="section">
+        <div className="container-site">
+          <Tag>About us</Tag>
+          <div className="mt-6 grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <ScrubText
+              as="h2"
+              className="heading-lg"
+              text="A Riyadh contractor you can hand the whole job to, from the first excavation to the final inspection."
             />
-          </svg>
-        )}
-      </div>
-    </main>
+            <BuildingLines className="hidden w-full max-w-sm justify-self-end text-steel lg:block" />
+          </div>
+          <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-[1fr_1.4fr]">
+            <div data-reveal>
+              <p className="text-3xl font-medium tracking-[-0.02em] text-navy">Riyadh, KSA</p>
+              <p className="mt-1 text-sm text-muted">Headquartered in Tuwaiq District</p>
+            </div>
+            <div data-reveal className="space-y-5">
+              <p className="body-lg">
+                TAGCO delivers building, civil, MEP and fit-out works with in-house engineers and site teams. Every project runs on a clear programme,
+                a documented safety plan and regular reporting to the client.
+              </p>
+              <Button href="/about">About TAGCO</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services list */}
+      <section className="section bg-surface">
+        <div className="container-site">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Tag>Services</Tag>
+              <h2 data-reveal className="heading-lg mt-6 max-w-xl">What we build</h2>
+            </div>
+            <div data-reveal>
+              <Button href="/services" variant="outline">All services</Button>
+            </div>
+          </div>
+
+          <ol className="mt-12 border-t border-steel/50">
+            {services.map((s, i) => (
+              <li key={s.slug} data-reveal className="border-b border-steel/50">
+                <Link
+                  href={`/services#${s.slug}`}
+                  className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[4rem_1fr_1fr_auto] sm:py-8"
+                >
+                  <span className="text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-xl font-medium tracking-[-0.01em] text-ink transition-colors group-hover:text-navy sm:text-2xl">{s.title}</span>
+                  <span className="hidden text-muted sm:block">{s.summary}</span>
+                  <span className="grid size-10 place-items-center rounded-full border border-steel/70 text-navy transition-all duration-300 group-hover:rotate-45 group-hover:border-navy group-hover:bg-navy group-hover:text-white">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section className="section">
+        <div className="container-site">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Tag>Projects</Tag>
+              <h2 data-reveal className="heading-lg mt-6 max-w-xl">Recent work across Riyadh</h2>
+            </div>
+            <div data-reveal>
+              <Button href="/projects" variant="outline">All projects</Button>
+            </div>
+          </div>
+          <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2">
+            {projects.slice(0, 4).map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why TAGCO */}
+      <section className="section bg-surface">
+        <div className="container-site">
+          <Tag>Why TAGCO</Tag>
+          <div className="mt-6 grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 data-reveal className="heading-lg">Planned carefully, built properly, handed over on time</h2>
+              <div className="mt-10">
+                <WhyAccordion />
+              </div>
+            </div>
+            <div data-reveal className="overflow-hidden rounded-3xl">
+              <PhotoPlaceholder label="Site team photo" className="h-full min-h-80 lg:min-h-[34rem]" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectors */}
+      <section className="section">
+        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <Tag>Sectors</Tag>
+            <h2 data-reveal className="heading-md mt-6">Who we build for</h2>
+          </div>
+          <ul className="flex flex-wrap content-start gap-3">
+            {sectors.map((s) => (
+              <li key={s} data-reveal className="rounded-full border border-line px-5 py-3 text-[1.0625rem] text-ink">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
