@@ -22,6 +22,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        image="/banners/services.jpg"
         tag="Services"
         title="Everything a project needs, under one contract"
         intro="Six service lines delivered by our own engineers and site teams, from the first excavation to the final finish."

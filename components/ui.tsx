@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "./icons";
 
@@ -75,17 +76,31 @@ export function PhotoPlaceholder({ label = "Photo coming soon", className = "" }
   );
 }
 
-/** Page header used on inner pages. */
-export function PageHero({ tag, title, intro }: { tag: string; title: string; intro?: string }) {
+/** Page header used on inner pages: a full-width banner photo with the title over it. */
+export function PageHero({
+  tag,
+  title,
+  intro,
+  image = "/banners/general.jpg",
+}: {
+  tag: string;
+  title: string;
+  intro?: string;
+  image?: string;
+}) {
   return (
-    <section className="bg-surface pt-36 pb-16 sm:pt-44 sm:pb-24">
-      <div className="container-site">
-        <Tag>{tag}</Tag>
+    <section className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-navy-deep text-white sm:min-h-[70svh]">
+      <div className="absolute inset-x-0 -top-[10%] -bottom-[10%] -z-20">
+        <Image data-parallax src={image} alt="" fill priority sizes="100vw" className="object-cover" />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/45 to-navy-deep/10" />
+      <div className="container-site pt-36 pb-14 sm:pb-20">
+        <Tag tone="dark">{tag}</Tag>
         <h1 data-reveal className="heading-xl mt-6 max-w-4xl">
           {title}
         </h1>
         {intro && (
-          <p data-reveal className="body-lg mt-6 max-w-2xl">
+          <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
             {intro}
           </p>
         )}

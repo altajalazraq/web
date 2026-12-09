@@ -17,7 +17,7 @@ export default function Home() {
       <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-navy-deep text-white">
         <Image
           data-hero-image
-          src="/hero.jpg"
+          src="/banners/home.jpg"
           alt=""
           fill
           priority

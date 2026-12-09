@@ -28,6 +28,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        image="/banners/about.jpg"
         tag="About us"
         title="A Riyadh contractor built on doing what we said"
         intro="Al Taj Al Azraq General Contracting Co. (TAGCO) delivers building, fit-out and infrastructure projects for government, commercial and residential clients across the Kingdom."

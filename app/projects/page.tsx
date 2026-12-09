@@ -13,6 +13,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
+        image="/banners/projects.jpg"
         tag="Projects"
         title="Work we've delivered"
         intro="Civil, structural, fit-out and renovation works for Saudi Aramco facilities, King Khalid International Airport and private clients in Riyadh and Dhahran."

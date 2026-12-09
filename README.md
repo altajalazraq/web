@@ -38,8 +38,12 @@ All company content lives in `lib/`, so it can move to Sanity later without touc
 - [ ] Certificate details on the About page
 - [ ] Social media links in `lib/site.ts`
 - [ ] Legal review of the privacy policy and terms
-- [ ] Confirm usage rights for `public/hero.jpg`, or swap in a TAGCO project photo
+- [ ] Confirm usage rights for the banner images in `public/banners/`
 - [ ] Set `NEXT_PUBLIC_FORM_ENDPOINT` in Vercel (see `.env.example`)
+
+## Banners
+
+One banner per page in `public/banners/`: `home`, `about`, `services`, `projects`, `contact`, and `general` for privacy, terms and 404. Pass a different one to `PageHero` with the `image` prop.
 
 ## Brand
 

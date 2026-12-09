@@ -20,6 +20,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        image="/banners/contact.jpg"
         tag="Contact"
         title="Tell us about your project"
         intro="Share the location, scope and timeline. We usually reply within one working day."
