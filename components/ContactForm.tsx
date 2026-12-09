@@ -11,7 +11,7 @@ const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formspree.io/
 
 // Google reCAPTCHA v3 site key (public). Its secret key is pasted into the
 // Formspree form's custom reCAPTCHA setting. Leave empty to send without it.
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6Lejb0MuAAAAAIqpw-hdFG0nTohyaxB_WPTISh0K";
 
 type Grecaptcha = { ready: (cb: () => void) => void; execute: (key: string, opts: { action: string }) => Promise<string> };
 
