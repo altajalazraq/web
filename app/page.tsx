@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button, Tag, PhotoPlaceholder } from "@/components/ui";
+import { Button, Tag } from "@/components/ui";
 import ScrubText from "@/components/ScrubText";
 import ProjectCard from "@/components/ProjectCard";
 import WhyAccordion from "@/components/WhyAccordion";
@@ -148,8 +148,14 @@ export default function Home() {
                 <WhyAccordion />
               </div>
             </div>
-            <div data-reveal className="overflow-hidden rounded-3xl">
-              <PhotoPlaceholder label="Site team photo" className="h-full min-h-80 lg:min-h-[34rem]" />
+            <div data-reveal className="relative min-h-96 overflow-hidden rounded-3xl lg:min-h-[34rem]">
+              <Image
+                src="/why-tagco.jpg"
+                alt="TAGCO engineers and site supervisors walking a building under construction"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover object-[50%_72%]"
+              />
             </div>
           </div>
         </div>
