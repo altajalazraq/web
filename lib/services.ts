@@ -35,6 +35,7 @@ export const services: Service[] = [
   },
   {
     slug: "mep",
+    image: "/services/mep.jpg",
     title: "MEP works",
     summary:
       "Mechanical, electrical and plumbing systems installed, tested and commissioned.",
@@ -73,6 +74,7 @@ export const services: Service[] = [
   },
   {
     slug: "design-build",
+    image: "/services/design-build.jpg",
     title: "Design and build, project management",
     summary:
       "One accountable team from design coordination and permits to handover.",
