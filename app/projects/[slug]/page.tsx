@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PhotoPlaceholder, Tag } from "@/components/ui";
+import { Tag } from "@/components/ui";
 import ProjectCard from "@/components/ProjectCard";
+import Gallery from "@/components/Gallery";
 import CtaBand from "@/components/CtaBand";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projectImage, projects } from "@/lib/projects";
+import { services } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
-    description: `${project.title}, a ${project.sector.toLowerCase()} project in ${project.location} by TAGCO.`,
+    description: project.summary[0],
+    openGraph: { images: [projectImage(project.slug)] },
   };
 }
 
@@ -33,10 +37,12 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Sector", value: project.sector },
     { label: "Status", value: project.status },
     { label: "Our role", value: project.role },
-    { label: "Year", value: project.year },
+    { label: "Completed", value: project.completed },
     { label: "Built-up area", value: project.area },
     { label: "Duration", value: project.duration },
   ];
+  const projectServices = services.filter((s) => project.services.includes(s.slug));
+  const gallery = Array.from({ length: project.images }, (_, i) => projectImage(project.slug, i + 1));
   const more = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   return (
@@ -48,17 +54,14 @@ export default async function ProjectPage({ params }: Props) {
             <span aria-hidden="true">/</span>
             <span className="text-ink">{project.title}</span>
           </nav>
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-            <h1 data-reveal className="heading-xl max-w-3xl">{project.title}</h1>
-            {project.sample && (
-              <span data-reveal className="rounded-full bg-navy px-3 py-1 text-xs text-white">Sample project</span>
-            )}
-          </div>
-          <p data-reveal className="body-lg mt-4">{project.sector}, {project.location}</p>
+          <h1 data-reveal className="heading-xl mt-6 max-w-4xl">{project.title}</h1>
+          <p data-reveal className="body-lg mt-4">
+            {project.sector}, {project.location}, {project.year}
+          </p>
         </div>
         <div className="container-site mt-12">
-          <div data-reveal className="overflow-hidden rounded-3xl">
-            <PhotoPlaceholder label="Main project photo" className="aspect-[16/10] sm:aspect-[16/8]" />
+          <div data-reveal className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-surface sm:aspect-[16/8]">
+            <Image src={projectImage(project.slug)} alt={project.title} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -75,29 +78,39 @@ export default async function ProjectPage({ params }: Props) {
           </dl>
           <div>
             <Tag>About the project</Tag>
-            <p data-reveal className="mt-6 text-xl leading-relaxed text-ink">{project.summary}</p>
-            <p data-reveal className="mt-6 text-lg text-navy">{project.highlight}</p>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {project.scope.map((s) => (
-                <li key={s} data-reveal className="rounded-full border border-line px-4 py-2 text-sm text-ink">{s}</li>
+            {project.summary.map((para) => (
+              <p key={para.slice(0, 24)} data-reveal className="mt-6 text-lg leading-relaxed text-ink">
+                {para}
+              </p>
+            ))}
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Works carried out">
+              {project.tags.map((t) => (
+                <li key={t} data-reveal className="rounded-full border border-line px-4 py-2 text-sm text-ink">{t}</li>
               ))}
             </ul>
+            <p data-reveal className="mt-8 text-sm text-muted">
+              Services:{" "}
+              {projectServices.map((s, i) => (
+                <span key={s.slug}>
+                  <Link href={`/services#${s.slug}`} className="text-navy underline underline-offset-4">{s.title}</Link>
+                  {i < projectServices.length - 1 ? ", " : ""}
+                </span>
+              ))}
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="pb-20 sm:pb-28">
-        <div className="container-site">
-          <h2 data-reveal className="heading-md">Gallery</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} data-reveal className="overflow-hidden rounded-2xl">
-                <PhotoPlaceholder label="Photo" className="aspect-[4/3]" />
-              </div>
-            ))}
+      {gallery.length > 1 && (
+        <section className="pb-20 sm:pb-28">
+          <div className="container-site">
+            <h2 data-reveal className="heading-md">Gallery</h2>
+            <div className="mt-8">
+              <Gallery images={gallery} title={project.title} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section bg-surface">
         <div className="container-site">

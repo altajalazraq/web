@@ -116,7 +116,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Tag>Projects</Tag>
-              <h2 data-reveal className="heading-lg mt-6 max-w-xl">Recent work across Riyadh</h2>
+              <h2 data-reveal className="heading-lg mt-6 max-w-xl">Recent projects</h2>
             </div>
             <div data-reveal>
               <Button href="/projects" variant="outline">All projects</Button>

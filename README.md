@@ -29,12 +29,12 @@ All company content lives in `lib/`, so it can move to Sanity later without touc
 
 - `lib/site.ts`: name, contact details, address, CR, WhatsApp number, navigation
 - `lib/services.ts`: six service lines and sectors
-- `lib/projects.ts`: projects. **All current entries are samples** (`sample: true`) and show a "Sample" badge.
+- `lib/projects.ts`: projects, newest first. Photos in `public/projects/<slug>/`, where `1.jpg` is the cover.
 
 ## Before launch
 
 - [ ] Real phone and WhatsApp numbers in `lib/site.ts` (currently placeholders)
-- [ ] Real projects and photos in `lib/projects.ts`; replace `PhotoPlaceholder` with images
+- [ ] Main cover photo for each project (`public/projects/<slug>/1.jpg`)
 - [ ] Certificate details on the About page
 - [ ] Social media links in `lib/site.ts`
 - [ ] Legal review of the privacy policy and terms

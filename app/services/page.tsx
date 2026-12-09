@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { PageHero, Tag, PhotoPlaceholder } from "@/components/ui";
 import CtaBand from "@/components/CtaBand";
 import { services, sectors } from "@/lib/services";
+import { projectsForService } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -29,7 +32,13 @@ export default function ServicesPage() {
           {services.map((s, i) => (
             <article key={s.slug} id={s.slug} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <div data-reveal className={`relative overflow-hidden rounded-3xl ${i % 2 ? "lg:order-2" : ""}`}>
-                <PhotoPlaceholder label={`${s.title} photo`} className="aspect-[4/3]" />
+                {s.image ? (
+                  <div className="relative aspect-[4/3]">
+                    <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                ) : (
+                  <PhotoPlaceholder label={`${s.title} photo`} className="aspect-[4/3]" />
+                )}
               </div>
               <div>
                 <p data-reveal className="text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</p>
@@ -43,6 +52,17 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                {projectsForService(s.slug).length > 0 && (
+                  <p data-reveal className="mt-8 text-sm text-muted">
+                    Projects:{" "}
+                    {projectsForService(s.slug).map((p, j, arr) => (
+                      <span key={p.slug}>
+                        <Link href={`/projects/${p.slug}`} className="text-navy underline underline-offset-4">{p.title}</Link>
+                        {j < arr.length - 1 ? ", " : ""}
+                      </span>
+                    ))}
+                  </p>
+                )}
               </div>
             </article>
           ))}

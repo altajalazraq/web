@@ -14,8 +14,8 @@ export default function ProjectsPage() {
     <>
       <PageHero
         tag="Projects"
-        title="Work we've built and are building"
-        intro="Government, commercial, residential and industrial projects across Riyadh. Projects marked Sample are layout placeholders until real TAGCO projects are added."
+        title="Work we've delivered"
+        intro="Civil, structural, fit-out and renovation works for Saudi Aramco facilities, King Khalid International Airport and private clients in Riyadh and Dhahran."
       />
       <section className="section">
         <div className="container-site">

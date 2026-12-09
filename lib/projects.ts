@@ -1,126 +1,145 @@
-// Sample projects so the layout can be reviewed. Every entry is marked
-// `sample: true` and must be replaced with real TAGCO projects (and later
-// moved to Sanity) before launch.
+// TAGCO project list. Ordered newest first. Photos live in
+// public/projects/<slug>/1.jpg … <images>.jpg, where 1.jpg is the cover.
+// This file is the shape Sanity will take over later.
 
 export type Project = {
   slug: string;
   title: string;
   client: string;
   location: string;
-  sector: string;
+  sector: "Government" | "Private";
+  completed: string; // month and year
   year: string;
   status: "Completed" | "Ongoing";
   role: string;
   area: string;
   duration: string;
-  scope: string[];
-  summary: string;
-  highlight: string;
-  sample: boolean;
+  services: string[]; // slugs from lib/services.ts
+  tags: string[];
+  summary: string[]; // paragraphs
+  images: number;
 };
 
 export const projects: Project[] = [
   {
-    slug: "office-building-riyadh",
-    title: "Office Building",
-    client: "Private client",
-    location: "Riyadh",
-    sector: "Commercial",
+    slug: "aramco-dhahran-fire-training-center",
+    title: "Saudi Aramco Dhahran Fire Training Center",
+    client: "Arabian Fal",
+    location: "Dhahran",
+    sector: "Government",
+    completed: "May 2025",
     year: "2025",
     status: "Completed",
-    role: "Main contractor",
-    area: "[0,000 m²]",
-    duration: "[00 months]",
-    scope: ["Structure", "MEP", "Facade", "Fit-out"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO built, and how it was delivered.]",
-    highlight: "[One-line result, such as handed over on schedule]",
-    sample: true,
+    role: "Subcontractor",
+    area: "7,000+ m²",
+    duration: "3 months",
+    services: ["building-construction", "civil-infrastructure"],
+    tags: ["ACP cladding", "Building facades", "Smart gate", "Civil works", "Concrete slabs"],
+    summary: [
+      "TAGCO upgraded buildings and site facilities at Saudi Aramco's fire training center in Dhahran, working as a subcontractor to Arabian Fal. The works covered more than 7,000 square metres across building facades, the site entrance and outdoor areas.",
+      "We clad the external walls of the training buildings and vehicle bays in aluminium composite panels (ACP), carried out the civil works for the new smart gate at the site entrance, and laid reinforced concrete slabs beneath the shaded areas. The project was completed in three months, in May 2025.",
+    ],
+    images: 9,
   },
   {
-    slug: "residential-villas",
-    title: "Residential Villas",
-    client: "Private client",
-    location: "Riyadh",
-    sector: "Residential",
-    year: "2025",
-    status: "Completed",
-    role: "Main contractor",
-    area: "[0,000 m²]",
-    duration: "[00 months]",
-    scope: ["Structure", "MEP", "Finishing"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO built, and how it was delivered.]",
-    highlight: "[One-line result]",
-    sample: true,
-  },
-  {
-    slug: "school-rehabilitation",
-    title: "School Rehabilitation",
-    client: "[Government client]",
+    slug: "king-khalid-airport-crew-parking",
+    title: "King Khalid International Airport Crew Parking",
+    client: "Abdul Rahman Al Othaishan",
     location: "Riyadh",
     sector: "Government",
-    year: "2024",
+    completed: "January 2025",
+    year: "2025",
     status: "Completed",
-    role: "Main contractor",
-    area: "[0,000 m²]",
-    duration: "[00 months]",
-    scope: ["Renovation", "MEP upgrade", "Finishing"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO built, and how it was delivered.]",
-    highlight: "[One-line result]",
-    sample: true,
+    role: "Subcontractor",
+    area: "8,000+ m²",
+    duration: "4 months",
+    services: ["civil-infrastructure"],
+    tags: ["Asphalt paving", "Kerbs and wheel stops", "Road marking", "Accessible parking", "Site works"],
+    summary: [
+      "TAGCO delivered the civil works for a crew parking area at King Khalid International Airport in Riyadh, working as a subcontractor to Abdul Rahman Al Othaishan. The scope covered more than 8,000 square metres of parking bays and access lanes for airport staff.",
+      "Our team laid the asphalt surface, installed and painted kerbs and wheel stops, and marked out parking bays, directional arrows and accessible spaces. The work was carried out within an operating airport and completed in four months, in January 2025.",
+    ],
+    images: 6,
   },
   {
-    slug: "warehouse-logistics",
-    title: "Warehouse and Logistics Facility",
-    client: "Private client",
-    location: "Riyadh",
-    sector: "Industrial",
-    year: "2026",
-    status: "Ongoing",
-    role: "Main contractor",
-    area: "[0,000 m²]",
-    duration: "[00 months]",
-    scope: ["Earthworks", "Steel structure", "Industrial flooring", "MEP"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO is building, and the programme.]",
-    highlight: "[One-line status]",
-    sample: true,
-  },
-  {
-    slug: "retail-fit-out",
-    title: "Retail Showroom Fit-out",
-    client: "Private client",
-    location: "Riyadh",
-    sector: "Commercial",
-    year: "2024",
+    slug: "aramco-khurais-plant",
+    title: "Saudi Aramco Khurais Plant",
+    client: "Abdul Rahman Al Othaishan",
+    location: "Khurais, Riyadh Region",
+    sector: "Government",
+    completed: "June 2023",
+    year: "2023",
     status: "Completed",
-    role: "Fit-out contractor",
-    area: "[000 m²]",
-    duration: "[0 months]",
-    scope: ["Fit-out", "Joinery", "Lighting"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO built, and how it was delivered.]",
-    highlight: "[One-line result]",
-    sample: true,
+    role: "Subcontractor",
+    area: "4,000+ m²",
+    duration: "2 months",
+    services: ["renovation-maintenance", "fit-out"],
+    tags: ["Roof waterproofing", "Mess hall fit-out", "Phenolic partitions", "Washroom renovation", "Guard room refurbishment"],
+    summary: [
+      "At Saudi Aramco's Khurais facility, TAGCO renovated the security mess hall, the guard room and the building roofs as a subcontractor to Abdul Rahman Al Othaishan. The work areas covered more than 4,000 square metres.",
+      "Inside, we refitted the mess hall dining area, installed phenolic toilet partitions, solid-surface vanity counters and wall tiling in the washrooms, and refurbished the guard room counters and floors. On the roofs, we installed a new waterproofing system. Everything was delivered in two months inside an operating plant, finishing in June 2023.",
+    ],
+    images: 11,
   },
   {
-    slug: "site-infrastructure",
-    title: "Site Infrastructure Works",
-    client: "[Client]",
+    slug: "aramco-riyadh-plant",
+    title: "Saudi Aramco Riyadh Plant",
+    client: "Abdul Rahman Al Othaishan",
     location: "Riyadh",
-    sector: "Infrastructure",
-    year: "2026",
-    status: "Ongoing",
-    role: "Main contractor",
-    area: "[00,000 m²]",
-    duration: "[00 months]",
-    scope: ["Earthworks", "Roads", "Drainage", "Utilities"],
-    summary:
-      "[Two to three sentences: what the client needed, what TAGCO is building, and the programme.]",
-    highlight: "[One-line status]",
-    sample: true,
+    sector: "Government",
+    completed: "March 2021",
+    year: "2021",
+    status: "Completed",
+    role: "Subcontractor",
+    area: "3,600+ m²",
+    duration: "1 month",
+    services: ["civil-infrastructure", "renovation-maintenance"],
+    tags: ["Asphalt removal", "Excavation", "Asphalt reinstatement", "Plant road works"],
+    summary: [
+      "At Saudi Aramco's Riyadh plant, TAGCO removed and replaced worn asphalt on internal roads and work areas, working as a subcontractor to Abdul Rahman Al Othaishan. The works covered more than 3,600 square metres.",
+      "Our crews broke out and excavated the damaged surface with heavy plant, prepared the base and reinstated the asphalt, working alongside live process units under the plant's safety controls. The job was completed in one month, in March 2021.",
+    ],
+    images: 3,
+  },
+  {
+    slug: "awatad-commercial-building",
+    title: "Awatad Commercial Building, Takhassusi",
+    client: "Saudi Ciprian Construction Company",
+    location: "Riyadh",
+    sector: "Private",
+    completed: "September 2018",
+    year: "2018",
+    status: "Completed",
+    role: "Subcontractor",
+    area: "2,400+ m²",
+    duration: "7 months",
+    services: ["building-construction"],
+    tags: ["Foundations", "Reinforcement", "Formwork", "Concrete slabs", "Structural works"],
+    summary: [
+      "TAGCO carried out the structural works for the Awatad commercial building on Takhassusi Street in Riyadh, as a subcontractor to Saudi Ciprian Construction Company. The building covers more than 2,400 square metres.",
+      "Our teams built the foundations and ground slab, fixed the reinforcement and formwork for columns and suspended slabs, and placed and finished the concrete. The structural works were completed in seven months, in September 2018.",
+    ],
+    images: 4,
+  },
+  {
+    slug: "el-seif-medical-equipment",
+    title: "El-Seif Medical Equipment Company",
+    client: "Saudi Ciprian Construction Company",
+    location: "Riyadh",
+    sector: "Private",
+    completed: "June 2017",
+    year: "2017",
+    status: "Completed",
+    role: "Subcontractor",
+    area: "2,600+ m²",
+    duration: "3 months",
+    services: ["fit-out"],
+    tags: ["Gypsum ceilings", "Wood panelling", "Marble flooring", "Joinery", "Interior finishing"],
+    summary: [
+      "TAGCO completed the interior finishing of the El-Seif Medical Equipment Company offices in Riyadh, working as a subcontractor to Saudi Ciprian Construction Company. The project covered more than 2,600 square metres of reception halls, corridors, a boardroom and offices.",
+      "Our scope included decorative gypsum ceilings and cornices, timber wall panelling and doors, marble flooring with inlaid patterns, and staircase balustrades. The fit-out was finished in three months, in June 2017.",
+    ],
+    images: 6,
   },
 ];
 
@@ -128,4 +147,12 @@ export const projectSectors = Array.from(new Set(projects.map((p) => p.sector)))
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
+}
+
+export function projectImage(slug: string, n = 1) {
+  return `/projects/${slug}/${n}.jpg`;
+}
+
+export function projectsForService(serviceSlug: string) {
+  return projects.filter((p) => p.services.includes(serviceSlug));
 }

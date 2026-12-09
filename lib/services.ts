@@ -3,11 +3,13 @@ export type Service = {
   title: string;
   summary: string;
   scope: string[];
+  image?: string; // a project photo that shows this service
 };
 
 export const services: Service[] = [
   {
     slug: "building-construction",
+    image: "/projects/awatad-commercial-building/1.jpg",
     title: "Building construction",
     summary:
       "Structures built to the Saudi Building Code, from foundations to the finished envelope.",
@@ -20,6 +22,7 @@ export const services: Service[] = [
   },
   {
     slug: "civil-infrastructure",
+    image: "/projects/king-khalid-airport-crew-parking/1.jpg",
     title: "Civil and infrastructure works",
     summary:
       "Site development and the networks that serve it, delivered safely and to programme.",
@@ -44,6 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: "fit-out",
+    image: "/projects/el-seif-medical-equipment/1.jpg",
     title: "Fit-out and finishing",
     summary:
       "Interiors for offices, retail, villas and hospitality, finished to specification.",
@@ -56,6 +60,7 @@ export const services: Service[] = [
   },
   {
     slug: "renovation-maintenance",
+    image: "/projects/aramco-khurais-plant/8.jpg",
     title: "Renovation, maintenance and demolition",
     summary:
       "Upgrades and rehabilitation for existing buildings, plus controlled demolition.",
