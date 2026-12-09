@@ -9,10 +9,9 @@ export const site = {
   description:
     "TAGCO is a Riyadh-based general contractor delivering building, fit-out and infrastructure projects for government and private clients across Saudi Arabia.",
   email: "info@altajazraq.com",
-  // TODO: replace with the real numbers before launch.
-  phone: "+966 88 888 8888",
-  phoneHref: "tel:+966888888888",
-  whatsapp: "966888888888", // international format, digits only
+  phone: "+966 50 307 8678",
+  phoneHref: "tel:+966503078678",
+  whatsapp: "966503078678", // international format, digits only
   address: {
     line1: "RKWE6538, Fatima Bint Muhammad Altabari",
     line2: "Tuwaiq District, Riyadh 14928",

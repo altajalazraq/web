@@ -33,7 +33,6 @@ All company content lives in `lib/`, so it can move to Sanity later without touc
 
 ## Before launch
 
-- [ ] Real phone and WhatsApp numbers in `lib/site.ts` (currently placeholders)
 - [ ] Main cover photo for each project (`public/projects/<slug>/1.jpg`)
 - [ ] Certificate details on the About page
 - [ ] Social media links in `lib/site.ts`
