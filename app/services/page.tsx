@@ -11,12 +11,7 @@ export const metadata: Metadata = {
   description: "Building construction, civil and infrastructure, MEP, fit-out, renovation and design-and-build services in Riyadh.",
 };
 
-const steps = [
-  { title: "Brief and site visit", text: "We review drawings, visit the site and agree the scope with you." },
-  { title: "Estimate and planning", text: "A priced scope, programme and method statement, with risks flagged early." },
-  { title: "Construction", text: "Site works under a written HSE plan, with inspections at every stage." },
-  { title: "Handover and support", text: "Snagging, testing, as-built documents and support after handover." },
-];
+import { steps } from "@/lib/company";
 
 export default function ServicesPage() {
   return (

@@ -3,19 +3,12 @@ import Image from "next/image";
 import { PageHero, Tag } from "@/components/ui";
 import ScrubText from "@/components/ScrubText";
 import CtaBand from "@/components/CtaBand";
+import { values, vision, mission, hse } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "About",
   description: "TAGCO is a Riyadh general contractor delivering building, fit-out and infrastructure projects across Saudi Arabia.",
 };
-
-const values = [
-  { title: "Safety first", text: "No task starts until it can be done safely, and every worker can stop unsafe work." },
-  { title: "Do what we said", text: "Programme, budget and scope commitments are kept, and changes are agreed in writing." },
-  { title: "Quality you can inspect", text: "Work is checked against the drawings and the Saudi Building Code before it is covered up." },
-  { title: "Clear communication", text: "Clients get regular progress reports with photos, so there are no surprises." },
-  { title: "Building local capability", text: "Hiring and training Saudi engineers and technicians, in line with Vision 2030." },
-];
 
 // Status shown until the client supplies certificate details.
 const compliance = [
@@ -64,17 +57,15 @@ export default function AboutPage() {
       {/* Vision and mission */}
       <section className="section bg-surface">
         <div className="container-site">
-          <ScrubText as="h2" className="heading-lg max-w-4xl" text="To be the Riyadh contractor clients choose again for their next project." />
+          <ScrubText as="h2" className="heading-lg max-w-4xl" text={vision} />
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <div data-reveal className="rounded-3xl bg-white p-8 sm:p-10">
               <p className="text-sm text-muted">Vision</p>
-              <p className="mt-4 text-xl leading-relaxed text-ink">To be the Riyadh contractor clients choose again for their next project.</p>
+              <p className="mt-4 text-xl leading-relaxed text-ink">{vision}</p>
             </div>
             <div data-reveal className="rounded-3xl bg-white p-8 sm:p-10">
               <p className="text-sm text-muted">Mission</p>
-              <p className="mt-4 text-xl leading-relaxed text-ink">
-                To deliver building, fit-out and infrastructure projects safely, to specification and on schedule, with clear reporting from the first estimate to final handover.
-              </p>
+              <p className="mt-4 text-xl leading-relaxed text-ink">{mission}</p>
             </div>
           </div>
         </div>
@@ -102,10 +93,7 @@ export default function AboutPage() {
           <div>
             <Tag tone="dark">Safety and quality</Tag>
             <h2 data-reveal className="heading-lg mt-6">Safe sites and documented quality</h2>
-            <p data-reveal className="mt-6 text-lg leading-relaxed text-white/70">
-              Every TAGCO site runs under a written HSE plan, daily toolbox talks and permit-to-work for high-risk tasks. Our target is zero lost-time incidents,
-              and any worker can stop work they believe is unsafe.
-            </p>
+            <p data-reveal className="mt-6 text-lg leading-relaxed text-white/70">{hse}</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {compliance.map((c) => (

@@ -2,25 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight } from "./icons";
+import { whyItems } from "@/lib/company";
 
-const items = [
-  {
-    title: "One contractor, groundwork to handover",
-    text: "Structure, MEP, finishing and handover under one accountable team, so nothing falls between trades.",
-  },
-  {
-    title: "Built to code and inspected",
-    text: "Work is checked against the drawings and the Saudi Building Code before it is covered up.",
-  },
-  {
-    title: "Safe sites, every day",
-    text: "Written HSE plans, daily toolbox talks and permit-to-work for high-risk tasks, with a zero lost-time target.",
-  },
-  {
-    title: "Clear progress reporting",
-    text: "Regular reports with photos, programme and open issues, so clients always know where the job stands.",
-  },
-];
+const items = whyItems;
 
 export default function WhyAccordion() {
   const [open, setOpen] = useState(0);
