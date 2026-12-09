@@ -17,15 +17,14 @@ export const site = {
     line2: "Tuwaiq District, Riyadh 14928",
     country: "Kingdom of Saudi Arabia",
   },
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Tuwaiq+District+Riyadh+14928",
+  // Office pin: RKWE6538, 6538 Fatima Bint Muhammad Al Tabari, 3466, Tuwaiq, Riyadh 14928
+  mapsUrl: "https://maps.app.goo.gl/KJhng9BK7bbssXJT8",
+  mapEmbed: "https://www.google.com/maps?q=24.5589015,46.548637&z=16&output=embed",
   cr: "7027407936",
   hours: "Sunday to Thursday, 8:00 to 17:00",
-  social: [
-    { label: "LinkedIn", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "X", href: "#" },
-  ],
+  // Social profiles are hidden until TAGCO has them. Add { label, href } entries
+  // here and they appear in the footer.
+  social: [] as { label: string; href: string }[],
 };
 
 export const nav = [

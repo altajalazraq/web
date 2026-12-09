@@ -8,17 +8,24 @@ export default function Footer() {
     <footer className="overflow-hidden bg-navy-deep text-white">
       <div className="container-site pt-16 sm:pt-20">
         <div className="grid overflow-hidden rounded-2xl border border-white/12">
-          {/* Social row */}
+          {/* Quick links row: social profiles when TAGCO has them, otherwise contact shortcuts */}
           <ul className="grid grid-cols-1 border-b border-white/12 sm:grid-cols-2 md:grid-cols-4">
-            {[...site.social, { label: "WhatsApp", href: whatsappLink() }].map((s, i) => (
+            {(site.social.length
+              ? [...site.social, { label: "WhatsApp", href: whatsappLink() }]
+              : [
+                  { label: "Email us", href: `mailto:${site.email}` },
+                  { label: "Call us", href: site.phoneHref },
+                  { label: "WhatsApp", href: whatsappLink() },
+                  { label: "Directions", href: site.mapsUrl },
+                ]
+            ).map((s, i) => (
               <li
                 key={s.label}
                 className={`border-white/12 ${i > 0 ? "border-t sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i === 2 ? "sm:border-t md:border-t-0 md:border-l" : ""} ${i === 3 ? "sm:border-t md:border-t-0" : ""}`}
               >
                 <a
                   href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="flex min-h-12 items-center justify-between px-5 py-3 text-[0.9375rem] text-white/85 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {s.label}

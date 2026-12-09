@@ -60,7 +60,7 @@ export default function ContactPage() {
           <div data-reveal className="overflow-hidden rounded-3xl border border-line">
             <iframe
               title="TAGCO office location on Google Maps"
-              src="https://www.google.com/maps?q=Tuwaiq+District,+Riyadh+14928&output=embed"
+              src={site.mapEmbed}
               className="h-[24rem] w-full grayscale-[60%]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

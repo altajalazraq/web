@@ -33,11 +33,9 @@ All company content lives in `lib/`, so it can move to Sanity later without touc
 
 ## Before launch
 
-- [ ] Main cover photo for each project (`public/projects/<slug>/1.jpg`)
 - [ ] Certificate details on the About page
-- [ ] Social media links in `lib/site.ts`
+- [ ] Social media links in `lib/site.ts` (hidden while the list is empty)
 - [ ] Legal review of the privacy policy and terms
-- [ ] Confirm usage rights for the banner images in `public/banners/`
 
 ## Banners
 
