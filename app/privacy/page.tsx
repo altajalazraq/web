@@ -19,6 +19,7 @@ export default function PrivacyPage() {
         <li>Details you send through the contact form: name, company, email, phone number and your message.</li>
         <li>Messages you send us by email or WhatsApp.</li>
         <li>Basic technical data, such as browser type and pages visited, collected by our hosting provider to keep the site secure and working.</li>
+        <li>When you send the contact form, Google reCAPTCHA checks that the submission comes from a person rather than a bot. Google&apos;s privacy policy applies to that check.</li>
       </ul>
 
       <h2>How we use it</h2>

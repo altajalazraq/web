@@ -99,3 +99,9 @@
     opacity: 1;
   }
 }
+
+/* The reCAPTCHA notice sits under the contact form, so the floating badge
+   (which would cover the WhatsApp button) can be hidden, per Google's rules. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
