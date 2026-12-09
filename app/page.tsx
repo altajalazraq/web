@@ -30,9 +30,8 @@ export default function Home() {
             General contracting, Riyadh
           </p>
           <h1 className="mt-6 max-w-5xl text-[2.75rem] leading-[1.02] font-medium tracking-[-0.035em] sm:text-7xl lg:text-[5.75rem]">
-            <span className="block overflow-hidden pb-1"><span data-hero-line className="block">Building Riyadh,</span></span>
-            <span className="block overflow-hidden pb-1"><span data-hero-line className="block">from groundwork</span></span>
-            <span className="block overflow-hidden pb-1"><span data-hero-line className="block text-steel">to handover.</span></span>
+            <span className="block overflow-hidden pb-1"><span data-hero-line className="block">Built with Expertise.</span></span>
+            <span className="block overflow-hidden pb-1"><span data-hero-line className="block text-steel">Defined by Quality.</span></span>
           </h1>
           <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             <p data-hero-fade className="max-w-md text-lg leading-relaxed text-white/75">
