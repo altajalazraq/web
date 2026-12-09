@@ -119,7 +119,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Work with us" text="For projects, partnerships or subcontracting, get in touch with our team." illustration />
+      <CtaBand title="Work with us" text="For projects, partnerships or subcontracting, get in touch with our team." />
     </>
   );
 }
