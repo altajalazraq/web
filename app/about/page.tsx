@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageHero, Tag, PhotoPlaceholder } from "@/components/ui";
+import Image from "next/image";
+import { PageHero, Tag } from "@/components/ui";
 import ScrubText from "@/components/ScrubText";
 import CtaBand from "@/components/CtaBand";
 
@@ -38,7 +39,14 @@ export default function AboutPage() {
       <section className="section">
         <div className="container-site grid gap-12 lg:grid-cols-2">
           <div data-reveal className="overflow-hidden rounded-3xl">
-            <PhotoPlaceholder label="Team or head office photo" className="h-full min-h-80 lg:min-h-[28rem]" />
+            <Image
+              src="/team.jpg"
+              alt="TAGCO site team reviewing drawings together"
+              width={1400}
+              height={1443}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-full max-h-[36rem] w-full object-cover"
+            />
           </div>
           <div className="space-y-6">
             <Tag>Our story</Tag>
@@ -111,7 +119,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Work with us" text="For projects, partnerships or subcontracting, get in touch with our team." />
+      <CtaBand title="Work with us" text="For projects, partnerships or subcontracting, get in touch with our team." illustration />
     </>
   );
 }
