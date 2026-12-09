@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import { site, whatsappLink } from "@/lib/site";
 import { WhatsApp } from "./icons";
 
-// Set NEXT_PUBLIC_FORM_ENDPOINT to a form service URL (Formspree, Web3Forms,
-// Getform...) to receive submissions by email. Without it, the form opens the
-// visitor's email app with the message filled in.
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+// Submissions go to Formspree, which emails them to TAGCO. The form ID is
+// public by design. NEXT_PUBLIC_FORM_ENDPOINT can override it per environment.
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formspree.io/f/xgayovwr";
 
 const enquiryTypes = ["Request a quote", "Partnership or subcontracting", "Careers", "Other"];
 
@@ -16,6 +15,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [errorText, setErrorText] = useState("");
 
   const summary = () => {
     const data = new FormData(formRef.current!);
@@ -41,16 +41,19 @@ export default function ContactForm() {
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
 
-    if (!ENDPOINT) {
-      const { subject, body } = summary();
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
     setStatus("sending");
+    setErrorText("");
+    const data = new FormData(form);
+    // Formspree uses _subject as the email subject; replies go to the "email" field.
+    data.append("_subject", `Website: ${summary().subject}`);
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
+      const res = await fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        const messages: string[] = (json?.errors ?? []).map((e: { message?: string }) => e.message).filter(Boolean);
+        setErrorText(messages.map((m) => m.replace(/\.?$/, ".")).join(" "));
+        throw new Error(String(res.status));
+      }
       form.reset();
       setStatus("sent");
     } catch {
@@ -134,7 +137,7 @@ export default function ContactForm() {
 
       {status === "error" && (
         <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-          The message didn't send. Check your connection and try again, or email us at {site.email}.
+          {errorText ? `The message didn't send: ${errorText}` : "The message didn't send. Check your connection and try again,"} You can also email us at {site.email} or use WhatsApp.
         </p>
       )}
       <p className="text-xs text-muted sm:col-span-2">

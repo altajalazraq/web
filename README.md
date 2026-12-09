@@ -19,7 +19,7 @@ npm run build
 | Services | `app/services/page.tsx` |
 | Projects, list with sector filter | `app/projects/page.tsx` |
 | Project detail | `app/projects/[slug]/page.tsx` |
-| Contact (form + WhatsApp + map) | `app/contact/page.tsx` |
+| Contact (Formspree form + WhatsApp + map) | `app/contact/page.tsx` |
 | Privacy policy, Terms | `app/privacy`, `app/terms` |
 | 404 | `app/not-found.tsx` |
 
@@ -38,7 +38,6 @@ All company content lives in `lib/`, so it can move to Sanity later without touc
 - [ ] Social media links in `lib/site.ts`
 - [ ] Legal review of the privacy policy and terms
 - [ ] Confirm usage rights for the banner images in `public/banners/`
-- [ ] Set `NEXT_PUBLIC_FORM_ENDPOINT` in Vercel (see `.env.example`)
 
 ## Banners
 
