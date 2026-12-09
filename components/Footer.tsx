@@ -2,6 +2,7 @@ import Link from "next/link";
 import { nav, site, whatsappLink } from "@/lib/site";
 import { ArrowUpRight } from "./icons";
 import Wordmark from "./Wordmark";
+import { EmailLink } from "./Email";
 
 export default function Footer() {
   return (
@@ -13,7 +14,7 @@ export default function Footer() {
             {(site.social.length
               ? [...site.social, { label: "WhatsApp", href: whatsappLink() }]
               : [
-                  { label: "Email us", href: `mailto:${site.email}` },
+                  { label: "Email us", href: "email" },
                   { label: "Call us", href: site.phoneHref },
                   { label: "WhatsApp", href: whatsappLink() },
                   { label: "Directions", href: site.mapsUrl },
@@ -23,14 +24,21 @@ export default function Footer() {
                 key={s.label}
                 className={`border-white/12 ${i > 0 ? "border-t sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i === 2 ? "sm:border-t md:border-t-0 md:border-l" : ""} ${i === 3 ? "sm:border-t md:border-t-0" : ""}`}
               >
-                <a
-                  href={s.href}
-                  {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex min-h-12 items-center justify-between px-5 py-3 text-[0.9375rem] text-white/85 transition-colors hover:bg-white/5 hover:text-white"
-                >
-                  {s.label}
-                  <ArrowUpRight className="size-4" />
-                </a>
+                {s.href === "email" ? (
+                  <EmailLink className="flex min-h-12 items-center justify-between px-5 py-3 text-[0.9375rem] text-white/85 transition-colors hover:bg-white/5 hover:text-white">
+                    {s.label}
+                    <ArrowUpRight className="size-4" />
+                  </EmailLink>
+                ) : (
+                  <a
+                    href={s.href}
+                    {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex min-h-12 items-center justify-between px-5 py-3 text-[0.9375rem] text-white/85 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    {s.label}
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -52,7 +60,7 @@ export default function Footer() {
               </ul>
               <div className="col-span-2 grid gap-6 pt-4 text-sm text-white/70 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <a href={`mailto:${site.email}`} className="block hover:text-white">{site.email}</a>
+                  <EmailLink className="block hover:text-white" />
                   <a href={site.phoneHref} className="block hover:text-white">{site.phone}</a>
                   <a href={site.phoneAltHref} className="block hover:text-white">{site.phoneAlt}</a>
                 </div>

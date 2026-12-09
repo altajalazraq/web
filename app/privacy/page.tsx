@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
+import { EmailLink } from "@/components/Email";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
@@ -41,12 +42,12 @@ export default function PrivacyPage() {
 
       <h2>Your rights</h2>
       <p>
-        You can ask to see, correct or delete the personal data we hold about you, or withdraw your consent, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.
+        You can ask to see, correct or delete the personal data we hold about you, or withdraw your consent, by emailing <EmailLink />.
       </p>
 
       <h2>Contact</h2>
       <p>
-        {site.name}, {site.address.line1}, {site.address.line2}, {site.address.country}. Email: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        {site.name}, {site.address.line1}, {site.address.line2}, {site.address.country}. Email: <EmailLink />.
       </p>
     </LegalPage>
   );

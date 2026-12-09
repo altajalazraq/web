@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import QRCode from "qrcode";
-import { site, whatsappLink } from "../lib/site";
+import { site, whatsappLink, emailAddress } from "../lib/site";
 import { projects, projectsForService, type Project } from "../lib/projects";
 import { services, sectors, type Service } from "../lib/services";
 import { vision, mission, values, steps, whyItems, hse } from "../lib/company";
@@ -380,7 +380,7 @@ function contact(qr: { web: string; wa: string; map: string }): Page {
       <h2 class="h1 mt5">Have a project in mind?</h2>
       <p class="lead mt5">Send us your drawings or a short brief. We'll review the scope and come back with next steps.</p>
       <dl class="contact-grid">
-        <div><dt>Email</dt><dd>${site.email}</dd></div>
+        <div><dt>Email</dt><dd>${emailAddress()}</dd></div>
         <div><dt>Phone and WhatsApp</dt><dd>${site.phone}</dd></div>
         <div><dt>Mobile</dt><dd>${site.phoneAlt}</dd></div>
         <div><dt>Working hours</dt><dd>${site.hours}</dd></div>
@@ -405,7 +405,7 @@ function backCover(): Page {
       <div>
         <p class="back-line">Built with Expertise.<br><span class="steel">Defined by Quality.</span></p>
         <div class="back-grid">
-          <div><dt>Email</dt><dd>${site.email}</dd></div>
+          <div><dt>Email</dt><dd>${emailAddress()}</dd></div>
           <div><dt>Phone and WhatsApp</dt><dd>${site.phone}</dd></div>
           <div><dt>Website</dt><dd>${site.url.replace("https://www.", "")}</dd></div>
         </div>

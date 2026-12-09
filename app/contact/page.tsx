@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 import { Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 import { site, whatsappLink } from "@/lib/site";
+import { EmailLink, EmailText } from "@/components/Email";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,7 +13,6 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const details = [
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: Phone, label: "Phone and WhatsApp", value: site.phone, href: site.phoneHref },
     { icon: Phone, label: "Mobile", value: site.phoneAlt, href: site.phoneAltHref },
     { icon: WhatsApp, label: "WhatsApp", value: "Message us on WhatsApp", href: whatsappLink(), external: true },
@@ -35,6 +35,15 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-4">
+            <EmailLink data-reveal className="flex items-start gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-navy">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-navy">
+                <Mail className="size-5" />
+              </span>
+              <span>
+                <span className="block text-sm text-muted">Email</span>
+                <span className="mt-0.5 block font-medium break-words text-ink"><EmailText /></span>
+              </span>
+            </EmailLink>
             {details.map(({ icon: Icon, label, value, href, external }) => (
               <a
                 key={label}

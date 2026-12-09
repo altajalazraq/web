@@ -8,7 +8,6 @@ export const site = {
   url: "https://www.altajazraq.com",
   description:
     "TAGCO is a Riyadh-based general contractor delivering building, fit-out and infrastructure projects for government and private clients across Saudi Arabia.",
-  email: "info@altajazraq.com",
   phone: "+966 50 307 8678",
   phoneHref: "tel:+966503078678",
   phoneAlt: "+966 56 366 6632",
@@ -30,6 +29,13 @@ export const site = {
   // here and they appear in the footer.
   social: [] as { label: string; href: string }[],
 };
+
+// Email is kept in two parts so the full address never appears in the site's
+// HTML or scripts. Use <EmailLink>/<EmailText> on the site, emailAddress() elsewhere.
+export const emailParts = { user: "info", domain: "altajazraq.com" };
+export function emailAddress() {
+  return `${emailParts.user}@${emailParts.domain}`;
+}
 
 export const nav = [
   { label: "Home", href: "/" },

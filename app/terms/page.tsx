@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
+import { EmailLink } from "@/components/Email";
 
 export const metadata: Metadata = { title: "Terms and conditions" };
 
@@ -47,7 +48,7 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Questions about these terms: <EmailLink />.
       </p>
     </LegalPage>
   );

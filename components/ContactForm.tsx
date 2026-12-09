@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useRef, useState } from "react";
 import { site, whatsappLink } from "@/lib/site";
 import { WhatsApp } from "./icons";
+import { EmailText } from "./Email";
 
 // Submissions go to Formspree, which emails them to TAGCO. The form ID is
 // public by design. NEXT_PUBLIC_FORM_ENDPOINT can override it per environment.
@@ -161,7 +162,7 @@ export default function ContactForm() {
 
       {status === "error" && (
         <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-          {errorText ? `The message didn't send: ${errorText}` : "The message didn't send. Check your connection and try again,"} You can also email us at {site.email} or use WhatsApp.
+          {errorText ? `The message didn't send: ${errorText}` : "The message didn't send. Check your connection and try again,"} You can also email us at <EmailText /> or use WhatsApp.
         </p>
       )}
       <p className="text-xs text-muted sm:col-span-2">
