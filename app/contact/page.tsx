@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 import { Mail, Phone, Pin, WhatsApp } from "@/components/icons";
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const details = [
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
+    { icon: Phone, label: "Phone and WhatsApp", value: site.phone, href: site.phoneHref },
+    { icon: Phone, label: "Mobile", value: site.phoneAlt, href: site.phoneAltHref },
     { icon: WhatsApp, label: "WhatsApp", value: "Message us on WhatsApp", href: whatsappLink(), external: true },
     { icon: Pin, label: "Office", value: `${site.address.line1}, ${site.address.line2}`, href: site.mapsUrl, external: true },
   ];
@@ -51,6 +53,30 @@ export default function ContactPage() {
               </a>
             ))}
             <p data-reveal className="px-1 pt-2 text-sm text-muted">Office hours: {site.hours}</p>
+
+            {/* Commercial Registration: QR from the official CR certificate */}
+            <a
+              href={site.crVerifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+              className="!mt-8 flex items-center gap-5 rounded-2xl bg-surface p-5 transition-colors hover:bg-[#eaeef4]"
+            >
+              <Image
+                src="/cr-qr.png"
+                alt={`QR code for TAGCO's Commercial Registration ${site.cr}`}
+                width={716}
+                height={625}
+                className="w-32 shrink-0 rounded-lg sm:w-36"
+              />
+              <span>
+                <span className="block text-sm text-muted">Commercial Registration</span>
+                <span className="mt-0.5 block text-lg font-medium text-ink tabular-nums">{site.cr}</span>
+                <span className="mt-2 block text-sm leading-snug text-muted">
+                  Registered with the Ministry of Commerce. Scan or tap to verify on the Saudi Business Center.
+                </span>
+              </span>
+            </a>
           </aside>
         </div>
       </section>

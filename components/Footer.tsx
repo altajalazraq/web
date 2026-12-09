@@ -54,6 +54,7 @@ export default function Footer() {
                 <div className="space-y-1">
                   <a href={`mailto:${site.email}`} className="block hover:text-white">{site.email}</a>
                   <a href={site.phoneHref} className="block hover:text-white">{site.phone}</a>
+                  <a href={site.phoneAltHref} className="block hover:text-white">{site.phoneAlt}</a>
                 </div>
                 <address className="not-italic">
                   {site.address.line1}
@@ -89,7 +90,13 @@ export default function Footer() {
 
       <div className="border-t border-white/12">
         <div className="container-site flex flex-col gap-2 py-5 text-[0.8125rem] text-white/55 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. CR {site.cr}.</p>
+          <p>
+            © {new Date().getFullYear()} {site.name}.{" "}
+            <a href={site.crVerifyUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">
+              CR {site.cr}
+            </a>
+            .
+          </p>
           <p lang="ar">{site.nameAr}</p>
         </div>
       </div>

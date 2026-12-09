@@ -4,13 +4,15 @@
 export const site = {
   name: "Al Taj Al Azraq General Contracting Co.",
   shortName: "TAGCO",
-  nameAr: "شركة التاج الأزرق للمقاولات العامة",
+  nameAr: "شركة التاج الازرق للمقاولات العامة", // as on the CR certificate
   url: "https://www.altajazraq.com",
   description:
     "TAGCO is a Riyadh-based general contractor delivering building, fit-out and infrastructure projects for government and private clients across Saudi Arabia.",
   email: "info@altajazraq.com",
   phone: "+966 50 307 8678",
   phoneHref: "tel:+966503078678",
+  phoneAlt: "+966 56 366 6632",
+  phoneAltHref: "tel:+966563666632",
   whatsapp: "966503078678", // international format, digits only
   address: {
     line1: "RKWE6538, Fatima Bint Muhammad Altabari",
@@ -21,6 +23,8 @@ export const site = {
   mapsUrl: "https://maps.app.goo.gl/KJhng9BK7bbssXJT8",
   mapEmbed: "https://www.google.com/maps?q=24.5589015,46.548637&z=16&output=embed",
   cr: "7027407936",
+  // Official CR record on the Saudi Business Center, from the QR on the CR certificate
+  crVerifyUrl: "https://qr.saudibusiness.gov.sa/viewcr?nCrNumber=vKkfB00JP2WJwz7Ag1omuQ==",
   hours: "Sunday to Thursday, 8:00 to 17:00",
   // Social profiles are hidden until TAGCO has them. Add { label, href } entries
   // here and they appear in the footer.
