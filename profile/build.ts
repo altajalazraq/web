@@ -52,7 +52,6 @@ const band = (src: string, h: number, pos = "center", shade = "") =>
 
 const tag = (t: string, light = false) => `<span class="pill${light ? " pill-light" : ""}">${t}</span>`;
 
-const areaTotal = projects.reduce((sum, p) => sum + Number(p.area.replace(/[^\d]/g, "")), 0);
 
 // ---------- pages ----------
 
@@ -102,7 +101,7 @@ function welcome(): Page {
       <div class="welcome-grid">
         <div>
           ${tag("Welcome")}
-          <h2 class="h1 mt6">A Riyadh contractor you can hand the whole job to, from the first excavation to the final inspection.</h2>
+          <h2 class="h1 mt6">A contractor you can hand the whole job to, from the first excavation to the final inspection.</h2>
           <p class="lead mt6">${site.description}</p>
           <p class="mt3">TAGCO delivers building, civil, MEP and fit-out works with in-house engineers and site teams. Every project runs on a clear programme, a documented safety plan and regular reporting to the client.</p>
         </div>
@@ -123,7 +122,7 @@ function about(): Page {
     ${band("/banners/about.jpg", 92, "center 40%")}
     <div class="below" style="top:calc(var(--b) + 92mm + 11mm)">
       ${tag("About us")}
-      <h2 class="h1 mt5">A Riyadh contractor built on doing what we said</h2>
+      <h2 class="h1 mt5">A contractor built on doing what we said</h2>
       <p class="lead mt5">${site.name} (${site.shortName}) delivers building, fit-out and infrastructure projects for government, commercial and residential clients across the Kingdom.</p>
       <div class="about-grid">
         <div class="photo" style="background-image:url(${img("/team.jpg")})"></div>
@@ -217,7 +216,7 @@ function serviceDetail(list: Service[], offset: number): Page {
 function processPage(): Page {
   return {
     folio: "How we work",
-    cls: "surface",
+    cls: "surface process-page",
     html: `
     <div class="safe content">
       ${tag("How we work")}
@@ -253,8 +252,8 @@ function why(): Page {
 
 function sectorsPage(): Page {
   const stats: [string, string][] = [
-    [String(projects.length), "Featured projects in this profile"],
-    [`${areaTotal.toLocaleString("en-US")}+ m²`, "Delivered across those projects"],
+    ["20+", "Projects across Saudi Arabia"],
+    ["30,000+ m²", "Area delivered"],
     ["Riyadh", "Headquarters in Tuwaiq District"],
     ["Gov. and private", "Clients we build for"],
   ];
@@ -355,7 +354,7 @@ function clients(): Page {
       <div class="reg-in">
         <div>
           ${tag("Registration", true)}
-          <h3 class="h2 mt5">Registered in the Kingdom of Saudi Arabia</h3>
+          <h3 class="h2 mt5">Registered in the<br>Kingdom of Saudi Arabia</h3>
           <dl class="reg-facts">
             <div><dt>Legal name</dt><dd>${site.name}</dd></div>
             <div><dt>Arabic name</dt><dd class="ar" lang="ar" dir="rtl">${site.nameAr}</dd></div>
@@ -532,7 +531,10 @@ b{font-weight:500}
 .steps li{display:grid;grid-template-columns:11mm 1fr;gap:5mm;align-items:start;background:#fff;border-radius:3mm;padding:8mm 7mm}
 .steps .vx{font-size:10pt}
 .dot{display:grid;place-items:center;width:10mm;height:10mm;border-radius:50%;background:var(--navy);color:#fff;font-weight:500}
-.hse{position:absolute;left:0;right:0;bottom:0;background:var(--deep);color:#fff;border-radius:3mm;padding:8mm;display:grid;grid-template-columns:62mm 1fr;gap:8mm}
+.process-page .content{display:flex;flex-direction:column}
+.process-page .content > .pill{align-self:flex-start}
+.hse{position:relative;overflow:hidden;flex:1;margin-top:4mm;background:var(--deep);color:#fff;border-radius:3mm;padding:10mm;display:grid;grid-template-columns:62mm 1fr;gap:8mm;align-content:start}
+.hse > *{position:relative}
 .hse .h3{color:#fff;font-size:15pt}
 .hse p{color:rgba(255,255,255,.75);font-size:10pt;line-height:1.6}
 
@@ -541,6 +543,7 @@ b{font-weight:500}
 .why-photo{position:absolute;left:0;top:0;bottom:0;width:calc(var(--b) + 84mm);background-size:cover;background-position:50% 72%}
 .why{position:absolute;left:calc(var(--b) + 84mm + 12mm);right:calc(var(--b) + var(--m));top:calc(var(--b) + var(--m));bottom:calc(var(--b) + 22mm);display:flex;flex-direction:column}
 .why .h1{font-size:22pt}
+.why > .pill{align-self:flex-start}
 .why-list{margin-top:auto;display:grid;gap:3mm}
 .why-list li{border:1px solid var(--line);border-radius:3mm;padding:6mm 5.5mm}
 .why-list .vx{font-size:9.5pt}

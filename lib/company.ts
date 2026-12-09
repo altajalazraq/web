@@ -1,7 +1,7 @@
 // Company copy shared by the website and the A4 profile (profile/build.ts).
 // Edit here and both stay in sync.
 
-export const vision = "To be the Riyadh contractor clients choose again for their next project.";
+export const vision = "To be the contractor clients choose again for their next project.";
 
 export const mission =
   "To deliver building, fit-out and infrastructure projects safely, to specification and on schedule, with clear reporting from the first estimate to final handover.";
