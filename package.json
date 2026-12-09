@@ -4,7 +4,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "profile": "tsx profile/build.ts && node profile/render.cjs",
+    "profile:print": "tsx profile/build.ts --print && node profile/render.cjs --print"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -14,11 +16,14 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }
