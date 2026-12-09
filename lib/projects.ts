@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     slug: "aramco-dhahran-fire-training-center",
     title: "Saudi Aramco Dhahran Fire Training Center",
-    client: "Arabian Fal",
+    client: "Arabian FAL",
     location: "Dhahran",
     sector: "Government",
     completed: "May 2025",
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     services: ["building-construction", "civil-infrastructure"],
     tags: ["ACP cladding", "Building facades", "Smart gate", "Civil works", "Concrete slabs"],
     summary: [
-      "TAGCO upgraded buildings and site facilities at Saudi Aramco's fire training center in Dhahran, working as a subcontractor to Arabian Fal. The works covered more than 7,000 square metres across building facades, the site entrance and outdoor areas.",
+      "TAGCO upgraded buildings and site facilities at Saudi Aramco's fire training center in Dhahran, working as a subcontractor to Arabian FAL. The works covered more than 7,000 square metres across building facades, the site entrance and outdoor areas.",
       "We clad the external walls of the training buildings and vehicle bays in aluminium composite panels (ACP), carried out the civil works for the new smart gate at the site entrance, and laid reinforced concrete slabs beneath the shaded areas. The project was completed in three months, in May 2025.",
     ],
     images: 9,
@@ -104,7 +104,7 @@ export const projects: Project[] = [
   {
     slug: "awatad-commercial-building",
     title: "Awatad Commercial Building, Takhassusi",
-    client: "Saudi Ciprian Construction Company",
+    client: "Saudi Cyprian Construction Company Ltd",
     location: "Riyadh",
     sector: "Private",
     completed: "September 2018",
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     services: ["building-construction"],
     tags: ["Foundations", "Reinforcement", "Formwork", "Concrete slabs", "Structural works"],
     summary: [
-      "TAGCO carried out the structural works for the Awatad commercial building on Takhassusi Street in Riyadh, as a subcontractor to Saudi Ciprian Construction Company. The building covers more than 2,400 square metres.",
+      "TAGCO carried out the structural works for the Awatad commercial building on Takhassusi Street in Riyadh, as a subcontractor to Saudi Cyprian Construction Company Ltd. The building covers more than 2,400 square metres.",
       "Our teams built the foundations and ground slab, fixed the reinforcement and formwork for columns and suspended slabs, and placed and finished the concrete. The structural works were completed in seven months, in September 2018.",
     ],
     images: 4,
@@ -124,7 +124,7 @@ export const projects: Project[] = [
   {
     slug: "el-seif-medical-equipment",
     title: "El-Seif Medical Equipment Company",
-    client: "Saudi Ciprian Construction Company",
+    client: "Saudi Cyprian Construction Company Ltd",
     location: "Riyadh",
     sector: "Private",
     completed: "June 2017",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     services: ["fit-out"],
     tags: ["Gypsum ceilings", "Wood panelling", "Marble flooring", "Joinery", "Interior finishing"],
     summary: [
-      "TAGCO completed the interior finishing of the El-Seif Medical Equipment Company offices in Riyadh, working as a subcontractor to Saudi Ciprian Construction Company. The project covered more than 2,600 square metres of reception halls, corridors, a boardroom and offices.",
+      "TAGCO completed the interior finishing of the El-Seif Medical Equipment Company offices in Riyadh, working as a subcontractor to Saudi Cyprian Construction Company Ltd. The project covered more than 2,600 square metres of reception halls, corridors, a boardroom and offices.",
       "Our scope included decorative gypsum ceilings and cornices, timber wall panelling and doors, marble flooring with inlaid patterns, and staircase balustrades. The fit-out was finished in three months, in June 2017.",
     ],
     images: 6,
