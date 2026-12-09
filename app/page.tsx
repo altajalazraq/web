@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Tag, PhotoPlaceholder } from "@/components/ui";
 import ScrubText from "@/components/ScrubText";
-import BuildingLines from "@/components/BuildingLines";
 import ProjectCard from "@/components/ProjectCard";
 import WhyAccordion from "@/components/WhyAccordion";
 import CtaBand from "@/components/CtaBand";
@@ -53,13 +52,21 @@ export default function Home() {
       <section className="section">
         <div className="container-site">
           <Tag>About us</Tag>
-          <div className="mt-6 grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
             <ScrubText
               as="h2"
               className="heading-lg"
               text="A Riyadh contractor you can hand the whole job to, from the first excavation to the final inspection."
             />
-            <BuildingLines className="hidden w-full max-w-sm justify-self-end text-steel lg:block" />
+            <Image
+              data-reveal
+              src="/tagco-build.webp"
+              alt="Illustration of a building under construction shaped like the TAGCO monogram, with cranes, site crews and MEP services"
+              width={1200}
+              height={1200}
+              sizes="(min-width: 1024px) 480px, 90vw"
+              className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
+            />
           </div>
           <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-[1fr_1.4fr]">
             <div data-reveal>
