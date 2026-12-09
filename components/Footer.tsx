@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site, whatsappLink } from "@/lib/site";
 import { ArrowUpRight } from "./icons";
+import Wordmark from "./Wordmark";
 
 export default function Footer() {
   return (
@@ -74,11 +75,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Oversized wordmark, cropped at the baseline */}
-      <div className="container-site select-none overflow-hidden pt-10" aria-hidden="true">
-        <p className="h-[0.74em] text-center text-[27vw] leading-[0.95] font-bold tracking-[-0.06em] text-white/[0.06] lg:text-[19rem]">
-          tagco
-        </p>
+      {/* Oversized wordmark */}
+      <div className="container-site select-none pt-12 pb-10 sm:pt-16 sm:pb-14" aria-hidden="true">
+        <Wordmark className="w-full text-white/[0.07]" />
       </div>
 
       <div className="border-t border-white/12">
